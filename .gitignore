@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Credentials and local configuration
+.env
+.env.*
+.aws/
+*.pem
+*.key
+*.crt
+*.p12
+credentials
+secrets/
+
+# Generated logs and backups
+*.log
+!samples/access.log
+*.log.gz
+*.tar.gz
+*.sha256
+backup-restore*/
+reports/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
