@@ -181,3 +181,23 @@ GitHub Actions runs Python syntax checks, offline unit tests and the sample repo
 ## Related project
 
 [Problem Statement 1 — Wisecow containerization and Kubernetes GitOps deployment](https://github.com/bhuvanexplore/accuknox-devops-assessment)
+
+## AWS security verification
+
+| Security control | Observed configuration |
+| --- | --- |
+| S3 Block Public Access | All four settings enabled |
+| Bucket versioning | Enabled |
+| Default encryption | SSE-S3 (AES-256) |
+| Backup integrity | SHA-256 verification |
+| Credential storage | External AWS CLI profile |
+
+A reusable [IAM policy template](iam/backup-policy.example.json)
+is provided for a dedicated backup identity. It restricts
+access to the backup prefix without granting object deletion
+permissions.
+
+Replace the bucket placeholder before attaching the policy.
+This is a recommended deployment configuration. Integration
+tests used an existing authenticated AWS profile, not this
+dedicated policy.
